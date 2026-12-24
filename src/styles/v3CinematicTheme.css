@@ -1,0 +1,1044 @@
+/* ==========================================================================
+   GRAMA-VANI (OOR-KURAL) v3.0R — FLAGSHIP CINEMATIC LIQUID-GLASS & MOTION SYSTEM
+   Dual Themes: Vibrant Civic Glass (light-civic) + Executive Command (dark-cinematic)
+   All animations are strictly GPU-accelerated (transform, opacity, background-position).
+   WCAG AA/AAA Contrast + Keyboard :focus-visible + prefers-reduced-motion Guard.
+   ========================================================================== */
+
+:root,
+[data-gv-theme='light-civic'] {
+  --gv-canvas-bg: #f6f6f0;
+  --gv-canvas-gradient: linear-gradient(
+    135deg,
+    #faf9f3 0%,
+    #eef7f2 28%,
+    #eef3fc 56%,
+    #fbf6ea 82%,
+    #f3f6f4 100%
+  );
+  --gv-aurora-mesh:
+    radial-gradient(ellipse 64% 52% at 14% 12%, rgba(16, 185, 129, 0.16) 0%, rgba(16, 185, 129, 0) 68%),
+    radial-gradient(ellipse 58% 50% at 86% 18%, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0) 68%),
+    radial-gradient(ellipse 56% 48% at 52% 92%, rgba(245, 158, 11, 0.12) 0%, rgba(245, 158, 11, 0) 68%),
+    radial-gradient(ellipse 44% 40% at 72% 60%, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0) 65%);
+  --gv-spotlight-halo: radial-gradient(
+    ellipse 68% 48% at 50% 24%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(16, 185, 129, 0.08) 42%,
+    rgba(37, 99, 235, 0.04) 68%,
+    transparent 100%
+  );
+  --gv-grid-dot: rgba(15, 23, 42, 0.085);
+  --gv-topo-stroke: #0f4c3a;
+  --gv-topo-opacity: 0.08;
+
+  /* WCAG AA/AAA High-Contrast Text Tokens */
+  --gv-text-primary: #0b1220;
+  --gv-text-secondary: #334155;
+  --gv-text-muted: #475569;
+
+  /* Refractive Liquid Glass Surfaces */
+  --gv-glass-bg: rgba(255, 255, 255, 0.84);
+  --gv-glass-bg-strong: rgba(255, 255, 255, 0.92);
+  --gv-glass-hero-bg: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(248, 251, 253, 0.84) 55%,
+    rgba(243, 249, 246, 0.86) 100%
+  );
+  --gv-glass-panel-bg: rgba(244, 247, 251, 0.8);
+  --gv-glass-border: rgba(148, 163, 184, 0.36);
+  --gv-glass-hero-border: rgba(148, 163, 184, 0.42);
+  --gv-glass-specular: rgba(255, 255, 255, 0.72);
+  --gv-glass-specular-edge: rgba(255, 255, 255, 0.55);
+  --gv-glass-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 10px 28px -12px rgba(15, 23, 42, 0.11),
+    0 2px 8px -2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  --gv-glass-hero-shadow:
+    0 2px 4px rgba(15, 23, 42, 0.05),
+    0 18px 42px -18px rgba(15, 23, 42, 0.14),
+    0 6px 16px -8px rgba(16, 185, 129, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --gv-glass-shadow-hover:
+    0 4px 10px rgba(15, 23, 42, 0.07),
+    0 22px 42px -16px rgba(16, 185, 129, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --gv-topbar-bg: rgba(255, 255, 255, 0.86);
+  --gv-topbar-sub-bg: rgba(244, 248, 251, 0.82);
+  --gv-topbar-border: rgba(148, 163, 184, 0.3);
+
+  --gv-orb-1: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0) 70%);
+  --gv-orb-2: radial-gradient(circle, rgba(59, 130, 246, 0.19) 0%, rgba(59, 130, 246, 0) 70%);
+  --gv-orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.16) 0%, rgba(245, 158, 11, 0) 70%);
+
+  /* Focus Ring Tokens */
+  --gv-focus-ring-offset: #ffffff;
+  --gv-focus-ring-color: #1d4ed8;
+  --gv-focus-ring-glow: rgba(29, 78, 216, 0.32);
+}
+
+[data-gv-theme='dark-cinematic'] {
+  --gv-canvas-bg: #050a14;
+  --gv-canvas-gradient: linear-gradient(
+    135deg,
+    #040812 0%,
+    #071426 30%,
+    #061c22 62%,
+    #0a1324 85%,
+    #050b16 100%
+  );
+  --gv-aurora-mesh:
+    radial-gradient(ellipse 62% 50% at 14% 12%, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0) 68%),
+    radial-gradient(ellipse 58% 50% at 86% 16%, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0) 68%),
+    radial-gradient(ellipse 54% 46% at 50% 94%, rgba(245, 158, 11, 0.11) 0%, rgba(245, 158, 11, 0) 68%),
+    radial-gradient(ellipse 46% 42% at 68% 52%, rgba(14, 165, 233, 0.12) 0%, rgba(14, 165, 233, 0) 65%);
+  --gv-spotlight-halo: radial-gradient(
+    ellipse 66% 46% at 50% 22%,
+    rgba(16, 185, 129, 0.13) 0%,
+    rgba(6, 182, 212, 0.08) 42%,
+    rgba(15, 23, 42, 0) 76%
+  );
+  --gv-grid-dot: rgba(148, 163, 184, 0.14);
+  --gv-topo-stroke: #34d399;
+  --gv-topo-opacity: 0.12;
+
+  /* WCAG AA/AAA High-Contrast Dark Tokens */
+  --gv-text-primary: #f8fafc;
+  --gv-text-secondary: #cbd5e1;
+  --gv-text-muted: #94a3b8;
+
+  /* Refractive Dark Liquid Glass Surfaces */
+  --gv-glass-bg: rgba(11, 19, 36, 0.78);
+  --gv-glass-bg-strong: rgba(11, 19, 36, 0.9);
+  --gv-glass-hero-bg: linear-gradient(
+    165deg,
+    rgba(15, 26, 48, 0.86) 0%,
+    rgba(10, 19, 36, 0.82) 58%,
+    rgba(8, 25, 34, 0.84) 100%
+  );
+  --gv-glass-panel-bg: rgba(15, 25, 44, 0.66);
+  --gv-glass-border: rgba(148, 163, 184, 0.22);
+  --gv-glass-hero-border: rgba(148, 163, 184, 0.28);
+  --gv-glass-specular: rgba(255, 255, 255, 0.14);
+  --gv-glass-specular-edge: rgba(255, 255, 255, 0.14);
+  --gv-glass-shadow:
+    0 2px 8px rgba(2, 6, 23, 0.5),
+    0 18px 42px -16px rgba(2, 6, 23, 0.76),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --gv-glass-hero-shadow:
+    0 4px 12px rgba(2, 6, 23, 0.55),
+    0 24px 52px -18px rgba(2, 6, 23, 0.84),
+    0 0 36px -18px rgba(16, 185, 129, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --gv-glass-shadow-hover:
+    0 6px 16px rgba(2, 6, 23, 0.6),
+    0 24px 48px -14px rgba(6, 182, 212, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  --gv-topbar-bg: rgba(8, 15, 29, 0.84);
+  --gv-topbar-sub-bg: rgba(12, 22, 40, 0.76);
+  --gv-topbar-border: rgba(148, 163, 184, 0.2);
+
+  --gv-orb-1: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0) 70%);
+  --gv-orb-2: radial-gradient(circle, rgba(6, 182, 212, 0.22) 0%, rgba(6, 182, 212, 0) 70%);
+  --gv-orb-3: radial-gradient(circle, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0) 70%);
+
+  /* Focus Ring Tokens */
+  --gv-focus-ring-offset: #081020;
+  --gv-focus-ring-color: #38bdf8;
+  --gv-focus-ring-glow: rgba(56, 189, 248, 0.45);
+}
+
+html,
+body {
+  background-color: var(--gv-canvas-bg);
+  color: var(--gv-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 280ms ease, color 220ms ease;
+}
+
+/* Dark mode optical legibility compensation for fine Latin & Tamil glyphs */
+[data-gv-theme='dark-cinematic'] body {
+  letter-spacing: 0.005em;
+}
+
+/* ==========================================================================
+   1. LIVING "TAMIL NADU CIVIC" ANIMATED BACKGROUND CANVAS
+      Multi-layer fixed backdrop (z-index: 0, pointer-events: none):
+      - Shifting Aurora-Mesh Gradient (22s ease-in-out infinite)
+      - Slow-Drifting Topographic Contour SVG Overlay
+      - Subtle Breathing Ambient Spotlight Halo
+      - Soft Floating Ambient Orbs
+   ========================================================================== */
+.gv-atmospheric-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--gv-canvas-bg);
+}
+
+.gv-aurora-mesh {
+  position: absolute;
+  inset: -12%;
+  background-image: var(--gv-aurora-mesh), var(--gv-canvas-gradient);
+  background-size: 160% 160%, 180% 180%;
+  background-position: 0% 50%, 0% 50%;
+  will-change: background-position, transform;
+  animation: gvAuroraFlow 22s ease-in-out infinite alternate;
+}
+
+@keyframes gvAuroraFlow {
+  0% {
+    background-position: 0% 42%, 0% 50%;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    background-position: 56% 58%, 60% 45%;
+    transform: translate3d(1.5%, -1%, 0) scale(1.03);
+  }
+  100% {
+    background-position: 100% 36%, 100% 60%;
+    transform: translate3d(-1.2%, 1.4%, 0) scale(1.01);
+  }
+}
+
+.gv-topographic-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.3;
+  background-image:
+    radial-gradient(var(--gv-grid-dot) 1.1px, transparent 1.1px),
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+}
+
+.gv-topo-contours {
+  position: absolute;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  color: var(--gv-topo-stroke);
+  opacity: var(--gv-topo-opacity);
+  will-change: transform;
+  animation: gvTopoDrift 38s ease-in-out infinite alternate;
+}
+
+@keyframes gvTopoDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-22px, 14px, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(18px, -16px, 0) scale(1.01);
+  }
+}
+
+.gv-ambient-spotlight {
+  position: absolute;
+  inset: 0;
+  background: var(--gv-spotlight-halo);
+  will-change: opacity, transform;
+  animation: gvSpotlightBreath 14s ease-in-out infinite alternate;
+}
+
+@keyframes gvSpotlightBreath {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -10px, 0) scale(1.04);
+  }
+  100% {
+    opacity: 0.8;
+    transform: translate3d(0, 8px, 0) scale(0.99);
+  }
+}
+
+.gv-ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(60px);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.gv-ambient-orb-1 {
+  width: 540px;
+  height: 540px;
+  top: -130px;
+  left: -95px;
+  background: var(--gv-orb-1);
+  animation: gvOrbDriftA 22s ease-in-out infinite alternate;
+}
+
+.gv-ambient-orb-2 {
+  width: 500px;
+  height: 500px;
+  top: 16%;
+  right: -120px;
+  background: var(--gv-orb-2);
+  animation: gvOrbDriftB 26s ease-in-out infinite alternate;
+}
+
+.gv-ambient-orb-3 {
+  width: 460px;
+  height: 460px;
+  bottom: -145px;
+  left: 34%;
+  background: var(--gv-orb-3);
+  animation: gvOrbDriftC 19s ease-in-out infinite alternate;
+}
+
+@keyframes gvOrbDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(70px, 45px, 0) scale(1.08); }
+  100% { transform: translate3d(25px, 95px, 0) scale(0.96); }
+}
+
+@keyframes gvOrbDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-65px, 55px, 0) scale(1.06); }
+  100% { transform: translate3d(-30px, -40px, 0) scale(0.95); }
+}
+
+@keyframes gvOrbDriftC {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(55px, -50px, 0) scale(1.07); }
+  100% { transform: translate3d(-45px, -20px, 0) scale(0.98); }
+}
+
+/* ==========================================================================
+   2. LIQUID GLASS HERO CARDS, SPECULAR DEPTH & BIMODAL NUMERIC TYPOGRAPHY
+   ========================================================================== */
+.gv-glass-card,
+.gv-liquid-card {
+  position: relative;
+  background: var(--gv-glass-bg);
+  backdrop-filter: blur(16px) saturate(148%);
+  -webkit-backdrop-filter: blur(16px) saturate(148%);
+  border: 1px solid var(--gv-glass-border);
+  box-shadow: var(--gv-glass-shadow);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.gv-glass-hero {
+  position: relative;
+  background: var(--gv-glass-hero-bg);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--gv-glass-hero-border);
+  box-shadow: var(--gv-glass-hero-shadow);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+/* Crisp 1px top-edge refractive sheen on Liquid Glass & Hero Cards */
+.gv-liquid-card::before,
+.gv-glass-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--gv-glass-specular) 26%,
+    var(--gv-glass-specular) 74%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.gv-glass-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--gv-glass-shadow-hover);
+  border-color: rgba(16, 185, 129, 0.44);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-glass-card-hover:hover {
+  border-color: rgba(56, 189, 248, 0.44);
+}
+
+.gv-glass-panel {
+  background: var(--gv-glass-panel-bg);
+  backdrop-filter: blur(10px) saturate(125%);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  border: 1px solid var(--gv-glass-border);
+  box-shadow: inset 0 1px 0 var(--gv-glass-specular-edge);
+}
+
+.gv-topbar-glass {
+  background: var(--gv-topbar-bg);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  border-bottom: 1px solid var(--gv-topbar-border);
+  box-shadow:
+    0 10px 30px -18px rgba(15, 23, 42, 0.28),
+    inset 0 -1px 0 var(--gv-glass-specular-edge);
+}
+
+.gv-topbar-subbar {
+  background: var(--gv-topbar-sub-bg);
+  border-top: 1px solid var(--gv-topbar-border);
+}
+
+.gv-topbar-accent-line {
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(16, 185, 129, 0.78) 0%,
+    rgba(37, 99, 235, 0.85) 36%,
+    rgba(6, 182, 212, 0.82) 70%,
+    rgba(245, 158, 11, 0.7) 100%
+  );
+  background-size: 200% 100%;
+  animation: gvAccentFlow 14s ease-in-out infinite alternate;
+}
+
+@keyframes gvAccentFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.gv-pill-active {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+  color: #ffffff;
+  box-shadow:
+    0 4px 14px -4px rgba(29, 78, 216, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-pill-active {
+  background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+  color: #03111c;
+  box-shadow:
+    0 4px 18px -4px rgba(16, 185, 129, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+/* Bimodal Numeric Typography — Zero Layout Jitter on Live Counters */
+.gv-tabular-num,
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 1;
+  letter-spacing: -0.012em;
+}
+
+/* Smooth Staggered Module & Tab Entrance (240ms cubic-bezier(0.16, 1, 0.3, 1)) */
+.gv-fade-slide-up {
+  animation: gvFadeSlideUp 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gv-stagger-1 { animation: gvFadeSlideUp 240ms cubic-bezier(0.16, 1, 0.3, 1) 30ms both; }
+.gv-stagger-2 { animation: gvFadeSlideUp 240ms cubic-bezier(0.16, 1, 0.3, 1) 65ms both; }
+.gv-stagger-3 { animation: gvFadeSlideUp 240ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both; }
+.gv-stagger-4 { animation: gvFadeSlideUp 240ms cubic-bezier(0.16, 1, 0.3, 1) 135ms both; }
+
+@keyframes gvFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 9px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ==========================================================================
+   3. HYPER-REALISTIC TACTILE HARDWARE (FEATURE PHONE / PANCHAYAT LANDLINE)
+   ========================================================================== */
+.gv-phone-chassis {
+  background:
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(162deg, #334155 0%, #1c2636 34%, #111824 72%, #0a0f18 100%);
+  border: 1.5px solid rgba(148, 163, 184, 0.38);
+  box-shadow:
+    0 26px 48px -20px rgba(2, 6, 23, 0.72),
+    0 8px 18px -6px rgba(2, 6, 23, 0.5),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.62);
+  position: relative;
+}
+
+.gv-phone-chassis::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    transparent 24%,
+    transparent 84%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+  pointer-events: none;
+}
+
+.gv-speaker-grille {
+  width: 62px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #070b12;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.52) 1.05px, transparent 1.05px);
+  background-size: 5px 3.5px;
+  background-position: 1px 0.5px;
+  box-shadow:
+    inset 0 1.5px 2.5px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.gv-lcd-bezel {
+  background: linear-gradient(180deg, #090e17 0%, #1a2538 55%, #0e1522 100%);
+  padding: 6px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.gv-lcd-screen {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(16, 32, 17, 0.03) 1px, transparent 1px),
+    linear-gradient(155deg, #dcebc3 0%, #c1d9a2 52%, #a8c78a 100%);
+  background-size: 100% 3px, 100% 100%;
+  color: #0f1f10;
+  border: 1.5px solid #233323;
+  box-shadow:
+    inset 0 2px 9px rgba(16, 32, 17, 0.36),
+    inset 0 0 14px rgba(163, 230, 53, 0.18),
+    0 0 22px -4px rgba(132, 204, 22, 0.38);
+}
+
+.gv-lcd-screen.gv-lcd-amber {
+  background:
+    linear-gradient(rgba(41, 24, 6, 0.03) 1px, transparent 1px),
+    linear-gradient(155deg, #f7e4ba 0%, #e7c886 55%, #d6b065 100%);
+  background-size: 100% 3px, 100% 100%;
+  color: #261605;
+  border-color: #543612;
+  box-shadow:
+    inset 0 2px 9px rgba(41, 24, 6, 0.34),
+    inset 0 0 14px rgba(251, 191, 36, 0.2),
+    0 0 22px -4px rgba(245, 158, 11, 0.45);
+}
+
+.gv-lcd-screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    122deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.12) 28%,
+    rgba(255, 255, 255, 0.02) 41%,
+    transparent 43%
+  );
+  pointer-events: none;
+}
+
+.gv-keypad-btn {
+  background: linear-gradient(180deg, #3b4b63 0%, #223044 52%, #151f2e 100%);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow:
+    0 3.5px 0 #080d16,
+    0 5px 10px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32);
+  transition: transform 95ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 95ms ease, background 120ms ease;
+}
+
+.gv-keypad-btn:hover {
+  background: linear-gradient(180deg, #475975 0%, #2b3c54 52%, #1a273a 100%);
+  border-color: rgba(186, 230, 253, 0.42);
+}
+
+.gv-keypad-btn:active {
+  transform: translateY(2.5px) scale(0.95);
+  box-shadow:
+    0 1px 0 #080d16,
+    inset 0 2.5px 6px rgba(0, 0, 0, 0.72);
+}
+
+.gv-softkey-emerald {
+  background: linear-gradient(180deg, #10b981 0%, #047857 100%);
+  box-shadow:
+    0 3px 0 #064e3b,
+    0 6px 14px -4px rgba(16, 185, 129, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  transition: transform 95ms ease, box-shadow 95ms ease, filter 120ms ease;
+}
+
+.gv-softkey-emerald:hover:not(:disabled) { filter: brightness(1.07); }
+.gv-softkey-emerald:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 1px 0 #064e3b, inset 0 2px 5px rgba(0, 0, 0, 0.38);
+}
+
+.gv-softkey-crimson {
+  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  box-shadow:
+    0 3px 0 #7f1d1d,
+    0 6px 14px -4px rgba(239, 68, 68, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 95ms ease, box-shadow 95ms ease, filter 120ms ease;
+}
+
+.gv-softkey-crimson:hover:not(:disabled) { filter: brightness(1.07); }
+.gv-softkey-crimson:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 1px 0 #7f1d1d, inset 0 2px 5px rgba(0, 0, 0, 0.38);
+}
+
+.gv-softkey-amber {
+  background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
+  box-shadow:
+    0 3px 0 #78350f,
+    0 6px 14px -4px rgba(245, 158, 11, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transition: transform 95ms ease, box-shadow 95ms ease, filter 120ms ease;
+}
+
+.gv-softkey-amber:hover:not(:disabled) { filter: brightness(1.07); }
+.gv-softkey-amber:active:not(:disabled) {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 1px 0 #78350f, inset 0 2px 5px rgba(0, 0, 0, 0.38);
+}
+
+/* ==========================================================================
+   4. LIVE VOICE-AI ACOUSTIC EQUALIZER, MIC SONAR & EMERGENCY SOS BEACON
+   ========================================================================== */
+.gv-eq-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 18px;
+}
+
+.gv-eq-bar {
+  width: 2.75px;
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #06b6d4 0%, #10b981 100%);
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: gvEqBounce 860ms ease-in-out infinite;
+}
+
+.gv-eq-bar:nth-child(1) { animation-delay: 0ms; animation-duration: 760ms; }
+.gv-eq-bar:nth-child(2) { animation-delay: 120ms; animation-duration: 620ms; }
+.gv-eq-bar:nth-child(3) { animation-delay: 240ms; animation-duration: 840ms; }
+.gv-eq-bar:nth-child(4) { animation-delay: 70ms; animation-duration: 580ms; }
+.gv-eq-bar:nth-child(5) { animation-delay: 190ms; animation-duration: 790ms; }
+.gv-eq-bar:nth-child(6) { animation-delay: 310ms; animation-duration: 680ms; }
+.gv-eq-bar:nth-child(7) { animation-delay: 100ms; animation-duration: 880ms; }
+
+@keyframes gvEqBounce {
+  0%, 100% {
+    transform: scaleY(0.24);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.gv-ai-aura-badge {
+  box-shadow:
+    0 0 0 1px rgba(6, 182, 212, 0.42),
+    0 0 22px -4px rgba(16, 185, 129, 0.48);
+  animation: gvAuraBreath 2s ease-in-out infinite;
+}
+
+@keyframes gvAuraBreath {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(6, 182, 212, 0.36),
+      0 0 16px -4px rgba(16, 185, 129, 0.36);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3.5px rgba(6, 182, 212, 0.28),
+      0 0 28px -2px rgba(6, 182, 212, 0.58);
+  }
+}
+
+.gv-mic-sonar-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.gv-mic-sonar-ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(16, 185, 129, 0.8);
+  will-change: transform, opacity;
+  animation: gvSonarRipple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.gv-mic-sonar-ring-2 { animation-delay: 580ms; }
+.gv-mic-sonar-ring-3 { animation-delay: 1160ms; }
+
+@keyframes gvSonarRipple {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+}
+
+.gv-sos-beacon {
+  border-color: rgba(239, 68, 68, 0.88) !important;
+  animation: gvSosEdgePulse 1.65s ease-in-out infinite;
+}
+
+@keyframes gvSosEdgePulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1.5px rgba(239, 68, 68, 0.55),
+      0 0 24px -4px rgba(220, 38, 38, 0.45);
+  }
+  50% {
+    box-shadow:
+      0 0 0 4px rgba(239, 68, 68, 0.34),
+      0 0 38px 2px rgba(220, 38, 38, 0.68);
+  }
+}
+
+/* ==========================================================================
+   5. DATA STORYTELLING — FLUID METERS, GLASS SHIMMER & LIVE MICRO-PULSE PILLS
+   ========================================================================== */
+.gv-bar-fill {
+  position: relative;
+  overflow: hidden;
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gv-bar-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 48%,
+    rgba(255, 255, 255, 0.14) 62%,
+    transparent 100%
+  );
+  will-change: transform;
+  animation: gvBarShimmer 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes gvBarShimmer {
+  0% { transform: translate3d(-100%, 0, 0); }
+  100% { transform: translate3d(100%, 0, 0); }
+}
+
+.gv-svg-bar {
+  transition:
+    width 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    y 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 180ms ease,
+    filter 180ms ease;
+}
+
+/* Live Micro-Pulse Indicator Dots for Active Governance Pipeline States */
+.gv-pulse-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+}
+
+.gv-pulse-dot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: currentColor;
+  opacity: 0.6;
+  will-change: transform, opacity;
+  animation: gvMicroPulse 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.gv-pulse-dot::after {
+  content: '';
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+@keyframes gvMicroPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  75%, 100% {
+    transform: scale(2.25);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   6. ACCESSIBILITY — KEYBOARD :focus-visible GLOWING FOCUS RINGS
+   ========================================================================== */
+.gv-theme-scope button:focus-visible,
+.gv-theme-scope a:focus-visible,
+.gv-theme-scope select:focus-visible,
+.gv-theme-scope input:focus-visible,
+.gv-theme-scope textarea:focus-visible,
+.gv-theme-scope [role='button']:focus-visible,
+.gv-theme-scope [role='tab']:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--gv-focus-ring-offset),
+    0 0 0 4px var(--gv-focus-ring-color),
+    0 0 14px var(--gv-focus-ring-glow);
+}
+
+.gv-keypad-btn:focus-visible,
+.gv-softkey-emerald:focus-visible,
+.gv-softkey-crimson:focus-visible,
+.gv-softkey-amber:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #0f172a,
+    0 0 0 4px #38bdf8,
+    0 0 16px rgba(56, 189, 248, 0.55);
+}
+
+/* ==========================================================================
+   7. EXECUTIVE DARK CINEMATIC HARMONY FOR SECONDARY SIDECAR CARDS (WCAG AA/AAA)
+   Scoped to dark-cinematic so all sidecar components (Roster, Treasury, SHG Audit,
+   Disclosure Queue, BDO Panels, e-Sevai Desk) inherit high-contrast dark glass
+   cleanly WITHOUT impacting light mode or colored CTA buttons.
+   ========================================================================== */
+[data-gv-theme='dark-cinematic'] .gv-theme-scope section.bg-white,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope div.bg-white {
+  background-color: rgba(11, 19, 36, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #f1f5f9;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-\[\#F7F8FA\],
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-slate-50,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-slate-50\/70,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-slate-50\/60,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-slate-50\/50,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-slate-100 {
+  background-color: rgba(24, 36, 58, 0.66);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .hover\:bg-slate-50:hover {
+  background-color: rgba(30, 45, 72, 0.72);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .border-slate-200,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .border-slate-100,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .border-slate-300 {
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .divide-slate-200 > :not([hidden]) ~ :not([hidden]),
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(148, 163, 184, 0.18);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-slate-900,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-slate-950,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-slate-800 {
+  color: #f8fafc;
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-slate-700 {
+  color: #e2e8f0;
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-slate-600,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-slate-500 {
+  color: #cbd5e1;
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-blue-700,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-blue-800,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-blue-900,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-blue-950 {
+  color: #7dd3fc;
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-emerald-700,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-emerald-800,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-emerald-900,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-emerald-950 {
+  color: #6ee7b7;
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-teal-700,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-teal-800,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-teal-900,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-teal-950 {
+  color: #5eead4;
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-amber-700,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-amber-800,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-amber-900,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-amber-950 {
+  color: #fcd34d;
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-red-700,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-red-800,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-red-900,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .text-red-950 {
+  color: #fca5a5;
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-blue-50,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-blue-50\/80,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-blue-50\/70,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-blue-50\/60 {
+  background-color: rgba(14, 54, 114, 0.38);
+  border-color: rgba(125, 211, 252, 0.34);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-emerald-50,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-emerald-50\/90,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-emerald-50\/80,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-emerald-50\/70,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-emerald-50\/60,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-emerald-50\/40,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-emerald-100 {
+  background-color: rgba(6, 78, 59, 0.38);
+  border-color: rgba(110, 231, 183, 0.34);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-teal-50,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-teal-50\/80 {
+  background-color: rgba(17, 74, 72, 0.38);
+  border-color: rgba(94, 234, 212, 0.34);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-amber-50,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-amber-50\/70,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-amber-50\/40,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-amber-100 {
+  background-color: rgba(120, 53, 15, 0.38);
+  border-color: rgba(252, 211, 77, 0.36);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-red-50,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-red-50\/80,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-red-50\/70,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-red-50\/60,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-red-50\/40,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope .bg-red-100 {
+  background-color: rgba(127, 29, 29, 0.42);
+  border-color: rgba(252, 165, 165, 0.4);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope input,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope select,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope textarea {
+  background-color: rgba(11, 19, 36, 0.92);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.32);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope input::placeholder,
+[data-gv-theme='dark-cinematic'] .gv-theme-scope textarea::placeholder {
+  color: #94a3b8;
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope select option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope button.bg-white {
+  background-color: rgba(28, 41, 64, 0.88);
+  color: #f1f5f9;
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+[data-gv-theme='dark-cinematic'] .gv-theme-scope button.bg-white:hover {
+  background-color: rgba(45, 62, 92, 0.94);
+}
+
+/* Preserve readable dark ink inside physical retro LCD screen in both themes */
+[data-gv-theme='dark-cinematic'] .gv-lcd-screen,
+[data-gv-theme='dark-cinematic'] .gv-lcd-screen * {
+  color: #0f1f10;
+}
+
+[data-gv-theme='dark-cinematic'] .gv-lcd-screen.gv-lcd-amber,
+[data-gv-theme='dark-cinematic'] .gv-lcd-screen.gv-lcd-amber * {
+  color: #261605;
+}
+
+/* Dark mode Leaflet tile aesthetic framing */
+[data-gv-theme='dark-cinematic'] .leaflet-container {
+  background: #0b1324;
+}
+
+/* ==========================================================================
+   8. STRICT PREFERS-REDUCED-MOTION ACCESSIBILITY GUARD
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

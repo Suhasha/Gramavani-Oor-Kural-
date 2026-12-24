@@ -1,0 +1,6 @@
+{
+  "name": "GramaVani (Oor-Kural)",
+  "description": "Zero-literacy, zero-smartphone Voice-AI civic accountability platform aligned with India's PAI 2.0 LSDG Theme 6 for rural Gram Panchayats.",
+  "requestFramePermissions": ["microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
